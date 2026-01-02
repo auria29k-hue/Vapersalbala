@@ -165,6 +165,70 @@ footer{
 <footer>
 © 2026 VapersAlbala · Todos los derechos reservados
 </footer>
+<p>
+<a href="aviso-legal.html" style="color:#aaa;">Aviso Legal</a> |
+<a href="privacidad.html" style="color:#aaa;">Privacidad</a> |
+<a href="cookies.html" style="color:#aaa;">Cookies</a>
+</p>
+<p style="font-size:12px;color:#888;">
+Este producto puede contener nicotina.
+La nicotina es una sustancia altamente adictiva.
+</p>
 
 </body>
+<div id="ageModal" style="
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+">
+
+<div style="
+background:#111;
+padding:30px;
+border-radius:15px;
+text-align:center;
+max-width:400px;
+">
+<h2 style="color:#ff0055;">Contenido para adultos</h2>
+<p>Debes ser mayor de 18 años para acceder a VapersAlbala</p>
+
+<button onclick="acceptAge()" style="
+background:#25D366;
+border:none;
+padding:12px 25px;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+margin:10px;
+">Soy mayor de 18</button>
+
+<button onclick="denyAge()" style="
+background:#ff0055;
+border:none;
+padding:12px 25px;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+margin:10px;
+">Salir</button>
+</div>
+</div>
+
+<script>
+function acceptAge(){
+    localStorage.setItem("ageVerified","true");
+    document.getElementById("ageModal").style.display="none";
+}
+function denyAge(){
+    window.location.href="https://www.google.com";
+}
+if(localStorage.getItem("ageVerified")==="true"){
+    document.getElementById("ageModal").style.display="none";
+}
+</script>
 </html>
